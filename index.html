@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -6,7 +7,76 @@
   <title>Gölge İzi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --ink: #0d0709; --ink2: #1a0d10; --border: #3a1a1e; --cream: #fff1d2;
+  --gold: #ffcf3a; --red: #c8322b; --teal: #5fd7ff; --green: #5fcf7a; --orange: #ff8a3d;
+  --soft: #c9b9a0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: Rubik, system-ui, sans-serif; }
+header { padding: 22px 28px 6px; }
+h1 { margin: 0; font-size: 30px; font-weight: 800; color: var(--gold); }
+header p { margin: 6px 0 12px; color: var(--soft); }
+main { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr); gap: 18px; padding: 10px 28px 28px; }
+main[hidden] { display: none; }
+.sol, .sag { min-width: 0; }
+.kart { background: var(--ink2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; min-width: 0; }
+.kart h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+.not { color: var(--soft); font-size: 13px; margin: 10px 0 0; }
+
+.sekme { display: inline-flex; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.sekme button { font: inherit; font-weight: 600; background: var(--ink2); color: var(--soft); border: 0; padding: 9px 16px; cursor: pointer; }
+.sekme button.secili { background: var(--gold); color: var(--ink); }
+button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer; }
+.ikinci { background: var(--ink); color: var(--cream); border: 1px solid var(--border); }
+button:hover { filter: brightness(1.12); }
+
+input, select { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; width: 100%; min-width: 0; }
+input:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+input.hatali { border-color: var(--red); }
+input[type=checkbox], input[type=range] { width: auto; accent-color: var(--gold); padding: 0; border: 0; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--soft); min-width: 0; }
+.izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.izgara.iki { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+label.kutu { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; }
+.kaydir { display: flex; align-items: center; gap: 8px; }
+.kaydir input { flex: 1; min-width: 0; }
+.kaydir b { color: var(--cream); white-space: nowrap; min-width: 4ch; }
+
+.sonuc { border-color: var(--gold); }
+.buyuk-yazi { margin: -4px 0 10px; font-size: 15px; }
+.buyuk-yazi b { color: var(--gold); }
+#harita { width: 100%; height: auto; display: block; border-radius: 10px; background: #0a1418; border: 1px solid var(--border); }
+.lejant { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--soft); margin-top: 8px; }
+.lejant b { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.lejant .iyi { background: var(--gold); } .lejant .orta { background: #ff8a3d88; } .lejant .sehir { background: var(--teal); border-radius: 50%; } .lejant .en { background: none; border: 2px solid #fff1d2; border-radius: 50%; }
+
+.sehirler { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sehirler li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; font-size: 14px; }
+.sehirler .no { color: var(--soft); font-weight: 800; }
+.sehirler .fark { color: var(--soft); font-size: 13px; white-space: nowrap; }
+.sehirler li.uyar { border-color: #6b5a10; }
+.sehirler li.uyar .ad { color: var(--gold); font-weight: 700; }
+
+.olaylar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.olaylar div { background: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+.olaylar b { display: block; font-size: 22px; font-weight: 800; color: var(--gold); }
+.olaylar span { font-size: 12px; color: var(--soft); }
+#egri, #kadran { width: 100%; height: auto; display: block; }
+#kadran { max-width: 420px; margin: 0 auto; }
+svg text { font-family: Rubik, system-ui, sans-serif; }
+
+@media (max-width: 960px) {
+  header { padding: 18px 16px 4px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 10px 16px 24px; }
+}
+@media (max-width: 520px) {
+  .izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .izgara.iki { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body>
   <header>
@@ -95,6 +165,383 @@
     </section>
   </main>
 
-  <script type="module" src="app.mjs"></script>
+  <script type="module">
+// ---- core.mjs ----
+const __core = (() => {
+// Gölge İzi: güneşin konumu, gölge boyu ve gölgeden yer tahmini.
+// Güneş konumu NOAA'nın güneş hesaplayıcısındaki formüllerle (Jean Meeus'un kitabına dayanan) hesaplanıyor.
+
+const R = Math.PI / 180;
+const sin = d => Math.sin(d * R), cos = d => Math.cos(d * R), tan = d => Math.tan(d * R);
+const asin = x => Math.asin(Math.max(-1, Math.min(1, x))) / R;
+const acos = x => Math.acos(Math.max(-1, Math.min(1, x))) / R;
+const mod = (a, n) => ((a % n) + n) % n;
+
+// Güneşin o andaki temel değerleri (konumdan bağımsız)
+function gunes(utcMs) {
+  const JD = utcMs / 86400000 + 2440587.5;
+  const T = (JD - 2451545) / 36525;
+  const L0 = mod(280.46646 + T * (36000.76983 + T * 0.0003032), 360);
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const C = sin(M) * (1.914602 - T * (0.004817 + 0.000014 * T)) + sin(2 * M) * (0.019993 - 0.000101 * T) + sin(3 * M) * 0.000289;
+  const omega = 125.04 - 1934.136 * T;
+  const lambda = L0 + C - 0.00569 - 0.00478 * sin(omega);
+  const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+  const eps = eps0 + 0.00256 * cos(omega);
+  const egim = asin(sin(eps) * sin(lambda));                  // deklinasyon
+  const y = tan(eps / 2) ** 2;
+  const zamanDenklemi = 4 / R * (y * sin(2 * L0) - 2 * e * sin(M) + 4 * e * y * sin(M) * cos(2 * L0)
+    - 0.5 * y * y * sin(4 * L0) - 1.25 * e * e * sin(2 * M));    // dakika
+  return { egim, zamanDenklemi };
+}
+
+// Atmosferin kırma etkisi (NOAA'nın yaklaşık formülü), derece
+function kirilma(h) {
+  if (h > 85) return 0;
+  const t = tan(h);
+  let s;
+  if (h > 5) s = 58.1 / t - 0.07 / t ** 3 + 0.000086 / t ** 5;
+  else if (h > -0.575) s = 1735 + h * (-518.2 + h * (103.4 + h * (-12.79 + h * 0.711)));
+  else s = -20.774 / t;
+  return s / 3600;
+}
+
+// Bir yerde güneşin yüksekliği (ufuktan derece) ve azimutu (kuzeyden saat yönünde derece)
+function gunesKonumu(utcMs, enlem, boylam) {
+  const { egim, zamanDenklemi } = gunes(utcMs);
+  const gunDakika = mod(utcMs / 60000, 1440);
+  const gercekGunes = mod(gunDakika + zamanDenklemi + 4 * boylam, 1440);
+  let saatAcisi = gercekGunes / 4 - 180;
+  const cz = sin(enlem) * sin(egim) + cos(enlem) * cos(egim) * cos(saatAcisi);
+  const zenit = acos(cz);
+  const geometrik = 90 - zenit;
+  let azimut;
+  const payda = cos(enlem) * sin(zenit);
+  if (Math.abs(payda) < 1e-9) azimut = enlem > 0 ? 180 : 0;
+  else {
+    const a = acos((sin(enlem) * cz - sin(egim)) / payda);
+    azimut = saatAcisi > 0 ? mod(a + 180, 360) : mod(540 - a, 360);
+  }
+  return { yukseklik: geometrik + kirilma(geometrik), geometrik, azimut, egim, zamanDenklemi };
+}
+
+// --- Gölge ---
+// Cismin boyu h ise gölgesi h / tan(yükseklik). Gölge güneşin tam tersini gösterir.
+function golge(boy, yukseklik) {
+  if (yukseklik <= 0) return { uzunluk: Infinity, oran: Infinity };
+  const oran = 1 / tan(yukseklik);
+  return { uzunluk: boy * oran, oran };
+}
+const golgeYonu = azimut => mod(azimut + 180, 360);
+// Fotoğraftaki ölçüden güneşin yüksekliği
+const yukseklikBul = (boy, golgeBoyu) => (boy > 0 && golgeBoyu > 0 ? Math.atan(boy / golgeBoyu) / R : null);
+
+// --- Yerel saat <-> UTC ---
+// tarih "YYYY-MM-DD", saat "HH:MM", fark: UTC'den kaç saat ileri (İstanbul +3)
+function utc(tarih, saat, fark) {
+  const [Y, A, G] = tarih.split('-').map(Number);
+  const [s, d] = saat.split(':').map(Number);
+  return Date.UTC(Y, A - 1, G, s, d) - fark * 3600000;
+}
+
+// --- Gölgeden yer bulma ---
+// Bütün dünyayı 1 derecelik ızgarayla tarıyorum. Her noktada güneşin o andaki yüksekliğini
+// (ve verildiyse azimutunu) ölçüyle karşılaştırıyorum. Hata tolerans içindeyse aday.
+const azFark = (a, b) => { const d = Math.abs(mod(a, 360) - mod(b, 360)); return Math.min(d, 360 - d); };
+
+function yerBul(utcMs, olcum, { adim = 1, yTol = 1, aTol = 6, enlemAlt = -60, enlemUst = 72 } = {}) {
+  const adaylar = [];
+  for (let en = enlemAlt; en <= enlemUst; en += adim) {
+    for (let bo = -180; bo < 180; bo += adim) {
+      const g = gunesKonumu(utcMs, en, bo);
+      if (g.yukseklik <= 0) continue;
+      const dY = Math.abs(g.yukseklik - olcum.yukseklik) / yTol;
+      const dA = olcum.azimut == null ? 0 : azFark(g.azimut, olcum.azimut) / aTol;
+      const puan = Math.max(dY, dA);
+      if (puan <= 1) adaylar.push({ enlem: en, boylam: bo, puan });
+    }
+  }
+  adaylar.sort((a, b) => a.puan - b.puan);
+  return adaylar;
+}
+
+// İki nokta arası büyük çember uzaklığı (km)
+function uzaklik(e1, b1, e2, b2) {
+  const a = sin((e2 - e1) / 2) ** 2 + cos(e1) * cos(e2) * sin((b2 - b1) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+// Şehirlerin her birinde o anki güneşle ölçü ne kadar uyuşuyor?
+function sehirPuanlari(utcMs, olcum, sehirler = SEHIRLER, { yTol = 1, aTol = 6 } = {}) {
+  return sehirler.map(s => {
+    const g = gunesKonumu(utcMs, s.enlem, s.boylam);
+    const dY = Math.abs(g.yukseklik - olcum.yukseklik);
+    const dA = olcum.azimut == null ? 0 : azFark(g.azimut, olcum.azimut);
+    return { ...s, yukseklik: g.yukseklik, azimut: g.azimut, dY, dA, puan: Math.max(dY / yTol, dA / aTol), gunduz: g.yukseklik > 0 };
+  }).sort((a, b) => a.puan - b.puan);
+}
+
+// --- Bir günün gölge eğrisi ---
+function gunlukEgri(tarih, fark, enlem, boylam, boy = 1, adimDk = 10) {
+  const bas = utc(tarih, '00:00', fark);
+  const out = [];
+  for (let dk = 0; dk <= 1440; dk += adimDk) {
+    const g = gunesKonumu(bas + dk * 60000, enlem, boylam);
+    out.push({ dk, yukseklik: g.yukseklik, azimut: g.azimut, golge: g.yukseklik > 0 ? golge(boy, g.yukseklik).uzunluk : null });
+  }
+  return out;
+}
+
+// Gün doğumu / batımı (geometrik yükseklik -0,833°) ve öğle — yerel dakika
+// Doğuş ve batışı öğlenin 12 saat öncesinde ve sonrasında arıyorum; kuzeyde güneş gece yarısından
+// sonra batabiliyor (Reykjavik'te Haziran'da). Değer 1440'tan büyükse ertesi gün, eksiyse önceki gün.
+function gunOlaylari(tarih, fark, enlem, boylam) {
+  const bas = utc(tarih, '00:00', fark);
+  const h = dk => gunesKonumu(bas + dk * 60000, enlem, boylam).geometrik + 0.833;
+  const kok = (a, b) => { for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (Math.sign(h(m)) === Math.sign(h(a))) a = m; else b = m; } return (a + b) / 2; };
+  let ogle = 0, enY = -99;
+  for (let dk = 0; dk <= 1440; dk += 5) { const y = h(dk); if (y > enY) { enY = y; ogle = dk; } }
+  let a = Math.max(0, ogle - 5), b = Math.min(1440, ogle + 5);
+  for (let i = 0; i < 40; i++) { const m1 = a + (b - a) / 3, m2 = b - (b - a) / 3; if (h(m1) < h(m2)) a = m1; else b = m2; }
+  ogle = (a + b) / 2;
+  const tepe = h(ogle);
+  // Öğleden geriye ve ileriye 10'ar dakika yürüyüp işaret değişimini arıyorum
+  const ara = yon => {
+    if (tepe <= 0) return null;
+    for (let d = 10; d <= 720; d += 10) {
+      const t1 = ogle + yon * (d - 10), t2 = ogle + yon * d;
+      if (h(t2) < 0) return yon < 0 ? kok(t2, t1) : kok(t1, t2);
+    }
+    return null;
+  };
+  const dogus = ara(-1), batis = ara(1);
+  const enYuksek = gunesKonumu(bas + ogle * 60000, enlem, boylam).yukseklik;
+  const gunduz = tepe <= 0 ? 0 : dogus == null || batis == null ? 1440 : batis - dogus;
+  return { dogus, ogle, batis, enYuksek, gunduz };
+}
+
+// Bir saat diliminin o tarihteki UTC farkı (saat), tarayıcının saat dilimi verisinden
+function utcFarki(tz, tarih) {
+  const [Y, A, G] = tarih.split('-').map(Number);
+  const an = Date.UTC(Y, A - 1, G, 12);
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(an).map(x => [x.type, x.value]));
+  return (Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute) - an) / 3600000;
+}
+
+const saatYaz = dk => (dk == null ? '—' : `${String(Math.floor(mod(dk, 1440) / 60)).padStart(2, '0')}:${String(Math.floor(mod(dk, 60))).padStart(2, '0')}`);
+const gunNotu = dk => (dk == null ? '' : dk >= 1440 ? ' (ertesi gün)' : dk < 0 ? ' (önceki gün)' : '');
+
+const YONLER = ['K', 'KKD', 'KD', 'DKD', 'D', 'DGD', 'GD', 'GGD', 'G', 'GGB', 'GB', 'BGB', 'B', 'BKB', 'KB', 'KKB'];
+const yonAdi = az => YONLER[Math.round(mod(az, 360) / 22.5) % 16];
+
+// --- Şehirler (yaklaşık koordinatlar ve saat dilimleri) ---
+const SAAT_DILIMI = {"İstanbul": "Europe/Istanbul", "Ankara": "Europe/Istanbul", "İzmir": "Europe/Istanbul", "Antalya": "Europe/Istanbul", "Trabzon": "Europe/Istanbul", "Diyarbakır": "Europe/Istanbul", "Van": "Europe/Istanbul", "Atina": "Europe/Athens", "Sofya": "Europe/Sofia", "Bükreş": "Europe/Bucharest", "Kiev": "Europe/Kyiv", "Moskova": "Europe/Moscow", "Varşova": "Europe/Warsaw", "Berlin": "Europe/Berlin", "Viyana": "Europe/Vienna", "Roma": "Europe/Rome", "Paris": "Europe/Paris", "Madrid": "Europe/Madrid", "Londra": "Europe/London", "Oslo": "Europe/Oslo", "Reykjavik": "Atlantic/Reykjavik", "Kahire": "Africa/Cairo", "Tunus": "Africa/Tunis", "Lagos": "Africa/Lagos", "Nairobi": "Africa/Nairobi", "Johannesburg": "Africa/Johannesburg", "Tahran": "Asia/Tehran", "Bakü": "Asia/Baku", "Dubai": "Asia/Dubai", "Riyad": "Asia/Riyadh", "Karaçi": "Asia/Karachi", "Delhi": "Asia/Kolkata", "Mumbai": "Asia/Kolkata", "Dakka": "Asia/Dhaka", "Bangkok": "Asia/Bangkok", "Singapur": "Asia/Singapore", "Cakarta": "Asia/Jakarta", "Pekin": "Asia/Shanghai", "Şanghay": "Asia/Shanghai", "Seul": "Asia/Seoul", "Tokyo": "Asia/Tokyo", "Manila": "Asia/Manila", "Sidney": "Australia/Sydney", "Perth": "Australia/Perth", "Auckland": "Pacific/Auckland", "Honolulu": "Pacific/Honolulu", "Los Angeles": "America/Los_Angeles", "Mexico City": "America/Mexico_City", "Chicago": "America/Chicago", "New York": "America/New_York", "Toronto": "America/Toronto", "Bogota": "America/Bogota", "Lima": "America/Lima", "São Paulo": "America/Sao_Paulo", "Buenos Aires": "America/Argentina/Buenos_Aires"};
+const SEHIRLER = [
+  ['İstanbul', 41.01, 28.98], ['Ankara', 39.93, 32.86], ['İzmir', 38.42, 27.14], ['Antalya', 36.9, 30.7], ['Trabzon', 41.0, 39.72],
+  ['Diyarbakır', 37.91, 40.24], ['Van', 38.5, 43.38], ['Atina', 37.98, 23.73], ['Sofya', 42.7, 23.32], ['Bükreş', 44.43, 26.1],
+  ['Kiev', 50.45, 30.52], ['Moskova', 55.76, 37.62], ['Varşova', 52.23, 21.01], ['Berlin', 52.52, 13.4], ['Viyana', 48.21, 16.37],
+  ['Roma', 41.9, 12.5], ['Paris', 48.86, 2.35], ['Madrid', 40.42, -3.7], ['Londra', 51.51, -0.13], ['Oslo', 59.91, 10.75],
+  ['Reykjavik', 64.15, -21.94], ['Kahire', 30.04, 31.24], ['Tunus', 36.81, 10.18], ['Lagos', 6.52, 3.38], ['Nairobi', -1.29, 36.82],
+  ['Johannesburg', -26.2, 28.05], ['Tahran', 35.69, 51.39], ['Bakü', 40.41, 49.87], ['Dubai', 25.2, 55.27], ['Riyad', 24.71, 46.68],
+  ['Karaçi', 24.86, 67.0], ['Delhi', 28.61, 77.21], ['Mumbai', 19.08, 72.88], ['Dakka', 23.81, 90.41], ['Bangkok', 13.76, 100.5],
+  ['Singapur', 1.35, 103.82], ['Cakarta', -6.2, 106.85], ['Pekin', 39.9, 116.4], ['Şanghay', 31.23, 121.47], ['Seul', 37.57, 126.98],
+  ['Tokyo', 35.68, 139.69], ['Manila', 14.6, 120.98], ['Sidney', -33.87, 151.21], ['Perth', -31.95, 115.86], ['Auckland', -36.85, 174.76],
+  ['Honolulu', 21.31, -157.86], ['Los Angeles', 34.05, -118.24], ['Mexico City', 19.43, -99.13], ['Chicago', 41.88, -87.63], ['New York', 40.71, -74.01],
+  ['Toronto', 43.65, -79.38], ['Bogota', 4.71, -74.07], ['Lima', -12.05, -77.04], ['São Paulo', -23.55, -46.63], ['Buenos Aires', -34.6, -58.38],
+].map(([ad, enlem, boylam]) => ({ ad, enlem, boylam, tz: SAAT_DILIMI[ad] }));
+
+// --- Uydurma örnek ---
+// Ölçüleri kendim hesapladım: İstanbul, 15 Haziran 2026, 16:00 (UTC+3), 2 m'lik direk.
+const ORNEK = { tarih: '2026-06-15', saat: '16:00', fark: 3, boy: 200, golgeBoy: 171, golgeYon: 78 };
+
+return { ORNEK, SEHIRLER, golge, golgeYonu, gunNotu, gunOlaylari, gunes, gunesKonumu, gunlukEgri, kirilma, saatYaz, sehirPuanlari, utc, utcFarki, uzaklik, yerBul, yonAdi, yukseklikBul };
+})();
+// ---- app.mjs ----
+const { utcFarki, gunNotu, gunesKonumu, golge, golgeYonu, yukseklikBul, utc, yerBul, sehirPuanlari, gunlukEgri, gunOlaylari, saatYaz, yonAdi, SEHIRLER, ORNEK } = __core;
+
+const $ = id => document.getElementById(id);
+const ANAHTAR = 'golge-izi-v1';
+const sayi = (n, d = 1) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const kacama = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const enlemYaz = e => `${sayi(Math.abs(e), 0)}°${e >= 0 ? 'K' : 'G'}`;
+const boylamYaz = b => `${sayi(Math.abs(b), 0)}°${b >= 0 ? 'D' : 'B'}`;
+
+let ayar = { ...ORNEK, yonBiliniyor: true, yTol: 1, aTol: 6, hSehir: 'İstanbul', hTarih: '2026-06-21', hFark: 3, hEnlem: 41.01, hBoylam: 28.98, hBoy: 100 };
+try { const s = JSON.parse(localStorage.getItem(ANAHTAR)); if (s && !new URLSearchParams(location.search).has('ornek')) ayar = { ...ayar, ...s }; } catch { /* yok */ }
+const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(ayar)); } catch { /* özel pencere */ } };
+
+// ---------- Sekmeler ----------
+let mod = new URLSearchParams(location.search).get('mod') === 'hesap' ? 'hesap' : 'bul';
+function modGoster() {
+  document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('secili', b.dataset.mod === mod));
+  $('bul').hidden = mod !== 'bul'; $('hesap').hidden = mod !== 'hesap';
+  if (mod === 'bul') bulHesapla(); else gunHesapla();
+}
+document.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => { mod = b.dataset.mod; modGoster(); });
+
+// ---------- Girdiler ----------
+const ALAN_BUL = { tarih: 'tarih', saat: 'saat', fark: 'sayi', boy: 'sayi', golgeBoy: 'sayi', golgeYon: 'sayi', yTol: 'sayi', aTol: 'sayi' };
+function doldur() {
+  for (const k of Object.keys(ALAN_BUL)) $(k).value = ayar[k];
+  $('yonBiliniyor').checked = ayar.yonBiliniyor;
+  $('golgeYon').disabled = !ayar.yonBiliniyor;
+  $('yTolYazi').textContent = `±${sayi(ayar.yTol)}°`; $('aTolYazi').textContent = `±${sayi(ayar.aTol, 0)}°`;
+  $('hSehir').innerHTML = SEHIRLER.map(s => `<option>${s.ad}</option>`).join('') + '<option value="">Kendi koordinatım</option>';
+  $('hSehir').value = ayar.hSehir;
+  for (const k of ['hTarih', 'hFark', 'hEnlem', 'hBoylam', 'hBoy']) $(k).value = ayar[k];
+}
+for (const [k, tur] of Object.entries(ALAN_BUL)) {
+  $(k).addEventListener('input', () => {
+    const v = $(k).value;
+    let iyi = v !== '';
+    if (tur === 'sayi') iyi = iyi && Number.isFinite(+v);
+    if (k === 'boy' || k === 'golgeBoy') iyi = iyi && +v > 0;
+    if (k === 'fark') iyi = iyi && +v >= -12 && +v <= 14;
+    $(k).classList.toggle('hatali', !iyi);
+    if (!iyi) return;
+    ayar[k] = tur === 'sayi' ? +v : v;
+    if (k === 'yTol' || k === 'aTol') { $('yTolYazi').textContent = `±${sayi(ayar.yTol)}°`; $('aTolYazi').textContent = `±${sayi(ayar.aTol, 0)}°`; }
+    kaydet(); bulHesapla();
+  });
+}
+$('yonBiliniyor').onchange = () => { ayar.yonBiliniyor = $('yonBiliniyor').checked; $('golgeYon').disabled = !ayar.yonBiliniyor; kaydet(); bulHesapla(); };
+$('ornek').onclick = () => { ayar = { ...ayar, ...ORNEK, yonBiliniyor: true, yTol: 1, aTol: 6 }; kaydet(); doldur(); bulHesapla(); };
+
+// ---------- Harita ----------
+const W = 1080, H = 420, ENUST = 75, ENALT = -60;
+const px = b => (b + 180) / 360 * W;
+const py = e => (ENUST - e) / (ENUST - ENALT) * H;
+
+function haritaCiz(t, adaylar, enIyiSehirler) {
+  const c = $('harita').getContext('2d');
+  c.clearRect(0, 0, W, H);
+  // Gece ve gündüz
+  for (let e = ENUST; e > ENALT; e -= 3) for (let b = -180; b < 180; b += 3) {
+    const g = gunesKonumu(t, e - 1.5, b + 1.5);
+    c.fillStyle = g.yukseklik > 0 ? `rgba(95,215,255,${0.05 + 0.1 * Math.sin(g.yukseklik * Math.PI / 180)})` : 'rgba(0,0,0,0.35)';
+    c.fillRect(px(b), py(e), 3 * W / 360 + 0.5, 3 * H / (ENUST - ENALT) + 0.5);
+  }
+  // Izgara
+  c.strokeStyle = 'rgba(255,241,210,0.12)'; c.lineWidth = 1;
+  c.font = '14px Rubik, sans-serif'; c.fillStyle = 'rgba(201,185,160,0.7)';
+  for (let b = -150; b <= 150; b += 30) { c.beginPath(); c.moveTo(px(b), 0); c.lineTo(px(b), H); c.stroke(); }
+  for (let e = -60; e <= 60; e += 30) { c.beginPath(); c.moveTo(0, py(e)); c.lineTo(W, py(e)); c.stroke(); c.fillText(e ? enlemYaz(e) : 'Ekvator', 6, py(e) - 4); }
+  // Adaylar
+  for (const a of adaylar) {
+    c.fillStyle = a.puan < 0.5 ? 'rgba(255,207,58,0.95)' : 'rgba(255,138,61,0.55)';
+    c.fillRect(px(a.boylam) - 0.5, py(a.enlem) - H / (ENUST - ENALT) + 0.5, W / 360 + 0.5, H / (ENUST - ENALT) + 0.5);
+  }
+  // Güneşin tepede olduğu nokta
+  const g0 = gunesKonumu(t, 0, 0);
+  let gb = -180, enY = -99;
+  for (let b = -180; b < 180; b += 0.5) { const y = gunesKonumu(t, g0.egim, b).yukseklik; if (y > enY) { enY = y; gb = b; } }
+  c.font = '26px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('☀️', px(gb), py(g0.egim));
+  // Şehirler
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  const vurgulu = new Set(enIyiSehirler.slice(0, 1).filter(s => s.puan <= 1.5).map(s => s.ad));
+  for (const s of SEHIRLER) {
+    c.fillStyle = vurgulu.has(s.ad) ? '#fff1d2' : 'rgba(95,215,255,0.8)';
+    c.beginPath(); c.arc(px(s.boylam), py(s.enlem), vurgulu.has(s.ad) ? 4 : 2.5, 0, 7); c.fill();
+    if (vurgulu.has(s.ad)) { c.font = '700 18px Rubik, sans-serif'; c.strokeStyle = '#0d0709'; c.lineWidth = 4; c.strokeText(s.ad, px(s.boylam) + 14, py(s.enlem) - 12); c.fillText(s.ad, px(s.boylam) + 14, py(s.enlem) - 12); }
+  }
+  // En iyi nokta
+  if (adaylar[0]) {
+    c.strokeStyle = '#fff1d2'; c.lineWidth = 2.5;
+    c.beginPath(); c.arc(px(adaylar[0].boylam), py(adaylar[0].enlem), 11, 0, 7); c.stroke();
+  }
+}
+
+function bulHesapla() {
+  if (mod !== 'bul') return;
+  const yuk = yukseklikBul(ayar.boy, ayar.golgeBoy);
+  if (yuk === null || !/^\d{4}-\d{2}-\d{2}$/.test(ayar.tarih) || !/^\d{2}:\d{2}$/.test(ayar.saat)) return;
+  const t = utc(ayar.tarih, ayar.saat, ayar.fark);
+  const olcum = { yukseklik: yuk, azimut: ayar.yonBiliniyor ? golgeYonu(ayar.golgeYon) : null };
+  $('gunesYazi').innerHTML = `Gölge boyunun ${sayi(ayar.golgeBoy / ayar.boy, 2)} katı → güneş ufuktan <b>${sayi(yuk)}°</b> yüksekte.`
+    + (ayar.yonBiliniyor ? ` Gölge ${yonAdi(ayar.golgeYon)} yönünde (${ayar.golgeYon}°) → güneş <b>${yonAdi(olcum.azimut)}</b> tarafında (${sayi(olcum.azimut, 0)}°).` : ' Yön bilinmediği için aday yerler bir şerit oluşturuyor.');
+  const adaylar = yerBul(t, olcum, { yTol: ayar.yTol, aTol: ayar.aTol });
+  const sehir = sehirPuanlari(t, olcum, SEHIRLER, { yTol: ayar.yTol, aTol: ayar.aTol });
+  haritaCiz(t, adaylar, sehir);
+  $('enIyi').textContent = adaylar.length
+    ? `${adaylar.length} olası nokta (1°'lik kareler). En uyumlu nokta: ${enlemYaz(adaylar[0].enlem)}, ${boylamYaz(adaylar[0].boylam)}.`
+    : 'Bu ölçüyle dünyada uyan bir yer bulamadım. Saati, UTC farkını ya da ölçüleri kontrol etmeliyim; payı biraz büyütebilirim.';
+  $('sehirler').innerHTML = sehir.filter(s => s.gunduz).slice(0, 6).map((s, i) => `<li class="${s.puan <= 1 ? 'uyar' : ''}"><span class="no">${i + 1}</span>
+    <span class="ad">${kacama(s.ad)}</span><span class="fark">yükseklik ±${sayi(s.dY)}°${olcum.azimut != null ? ` · yön ±${sayi(s.dA, 0)}°` : ''}</span></li>`).join('')
+    || '<li>O anda bu listedeki hiçbir şehirde güneş yukarıda değil.</li>';
+}
+
+// ---------- Gölge hesapla ----------
+for (const k of ['hTarih', 'hFark', 'hEnlem', 'hBoylam', 'hBoy']) {
+  $(k).addEventListener('input', () => {
+    const v = $(k).value;
+    const iyi = v !== '' && (k === 'hTarih' ? /^\d{4}-\d{2}-\d{2}$/.test(v) : Number.isFinite(+v)) && (k !== 'hBoy' || +v > 0) && (k !== 'hEnlem' || Math.abs(+v) < 89.5) && (k !== 'hBoylam' || Math.abs(+v) <= 180);
+    $(k).classList.toggle('hatali', !iyi);
+    if (!iyi) return;
+    ayar[k] = k === 'hTarih' ? v : +v;
+    // Tarih değişince seçili şehrin UTC farkı yaz saati yüzünden değişebilir
+    const sec = SEHIRLER.find(x => x.ad === ayar.hSehir);
+    if (k === 'hTarih' && sec) { ayar.hFark = utcFarki(sec.tz, v); $('hFark').value = ayar.hFark; }
+    if (k === 'hEnlem' || k === 'hBoylam') { ayar.hSehir = ''; $('hSehir').value = ''; }
+    kaydet(); gunHesapla();
+  });
+}
+$('hSehir').onchange = () => {
+  const s = SEHIRLER.find(x => x.ad === $('hSehir').value);
+  ayar.hSehir = $('hSehir').value;
+  if (s) {
+    ayar.hEnlem = s.enlem; ayar.hBoylam = s.boylam; ayar.hFark = utcFarki(s.tz, ayar.hTarih);
+    $('hEnlem').value = s.enlem; $('hBoylam').value = s.boylam; $('hFark').value = ayar.hFark;
+  }
+  kaydet(); gunHesapla();
+};
+
+function gunHesapla() {
+  if (mod !== 'hesap') return;
+  const { hTarih: tr, hFark: f, hEnlem: e, hBoylam: b, hBoy: boy } = ayar;
+  const o = gunOlaylari(tr, f, e, b);
+  const egri = gunlukEgri(tr, f, e, b, boy, 10);
+  const ogleG = o.enYuksek > 0 ? golge(boy, o.enYuksek).uzunluk : null;
+  $('olaylar').innerHTML = `<div><b>${saatYaz(o.dogus)}</b><span>gün doğumu${gunNotu(o.dogus)}</span></div>
+    <div><b>${saatYaz(o.batis)}</b><span>gün batımı${gunNotu(o.batis)}</span></div>
+    <div><b>${saatYaz(o.ogle)}</b><span>öğle (en kısa gölge)</span></div>
+    <div><b>${o.enYuksek > 0 ? sayi(o.enYuksek) + '°' : '—'}</b><span>güneşin en yüksek hâli</span></div>
+    <div><b>${ogleG !== null ? sayi(ogleG, 0) + ' cm' : '—'}</b><span>öğlen gölgesi (${sayi(boy, 0)} cm cisim)</span></div>
+    <div><b>${o.gunduz >= 1440 ? '24 saat' : o.gunduz <= 0 ? '0' : `${Math.floor(o.gunduz / 60)} sa ${Math.round(o.gunduz % 60)} dk`}</b><span>gündüz süresi${o.gunduz >= 1440 ? ' (güneş batmıyor)' : o.gunduz <= 0 ? ' (güneş doğmuyor)' : ''}</span></div>`;
+
+  // Gün içi gölge boyu
+  const sv = $('egri'), ust = boy * 5, sol = 44, alt = 24;
+  const x = dk => sol + dk / 1440 * (640 - sol - 8), y = L => 10 + (1 - Math.min(L, ust) / ust) * (240 - alt - 10);
+  let h = '';
+  for (let k = 0; k <= 5; k++) { const L = ust * k / 5; h += `<line x1="${sol}" x2="632" y1="${y(L)}" y2="${y(L)}" stroke="#3a1a1e"/><text x="${sol - 6}" y="${y(L) + 4}" fill="#c9b9a0" font-size="11" text-anchor="end">${sayi(L / 100, 1)} m</text>`; }
+  for (let s = 0; s <= 24; s += 3) h += `<text x="${x(s * 60)}" y="236" fill="#c9b9a0" font-size="11" text-anchor="middle">${String(s).padStart(2, '0')}</text>`;
+  let yol = '', acik = false;
+  for (const p of egri) {
+    if (p.golge === null) { acik = false; continue; }
+    yol += `${acik ? 'L' : 'M'}${x(p.dk).toFixed(1)},${y(p.golge).toFixed(1)} `; acik = true;
+  }
+  h += `<path d="${yol}" fill="none" stroke="#ffcf3a" stroke-width="3" stroke-linejoin="round"/>`;
+  if (ogleG !== null) h += `<line x1="${x(o.ogle)}" x2="${x(o.ogle)}" y1="10" y2="${240 - alt}" stroke="#5fd7ff" stroke-dasharray="4 4"/><text x="${x(o.ogle) + 4}" y="22" fill="#5fd7ff" font-size="11">öğle</text>`;
+  sv.innerHTML = h;
+
+  // Yukarıdan bakış
+  const R = 150, olcek = R / (boy * 3);
+  let k = `<circle r="${R}" fill="#0a1418" stroke="#3a1a1e"/><circle r="${R / 3}" fill="none" stroke="#3a1a1e" stroke-dasharray="3 4"/><circle r="${2 * R / 3}" fill="none" stroke="#3a1a1e" stroke-dasharray="3 4"/>`;
+  for (const [ad, a] of [['K', 0], ['D', 90], ['G', 180], ['B', 270]]) k += `<text x="${Math.sin(a * Math.PI / 180) * (R - 12)}" y="${-Math.cos(a * Math.PI / 180) * (R - 12) + 4}" fill="#c9b9a0" font-size="12" text-anchor="middle" font-weight="800">${ad}</text>`;
+  let iz = '', ac = false;
+  for (const p of egri) {
+    if (p.golge === null || p.golge * olcek > R) { ac = false; continue; }
+    const d = golgeYonu(p.azimut) * Math.PI / 180, r = p.golge * olcek;
+    iz += `${ac ? 'L' : 'M'}${(Math.sin(d) * r).toFixed(1)},${(-Math.cos(d) * r).toFixed(1)} `; ac = true;
+    if (p.dk % 60 === 0) k += `<circle cx="${Math.sin(d) * r}" cy="${-Math.cos(d) * r}" r="3" fill="#ffcf3a"/><text x="${Math.sin(d) * r}" y="${-Math.cos(d) * r - 7}" fill="#fff1d2" font-size="10" text-anchor="middle">${p.dk / 60}</text>`;
+  }
+  k += `<path d="${iz}" fill="none" stroke="#ff8a3d" stroke-width="2"/><circle r="4" fill="#fff1d2"/>`;
+  $('kadran').innerHTML = k;
+}
+
+doldur();
+modGoster();
+</script>
 </body>
 </html>

@@ -10,7 +10,7 @@ Aklıma bu geldi: Bugün Reddit'te bir GeoGuessr uzmanının, evlat edinilmiş b
 
 **Gölgeden yer bul**
 
-1. Ben bu klasörde `python3 -m http.server 8000` çalıştırıyorum. Sonra `http://localhost:8000` açıyorum.
+1. Ben `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor.
 2. Ben fotoğrafın **tarihini, saatini ve UTC farkını** yazıyorum (Türkiye +3).
 3. Ben fotoğraftaki bir cismin **boyunu** ve **gölgesinin boyunu** yazıyorum. Gerçek ölçü bilmesem de oran yeter (ör. direk 10 birim, gölge 8,5 birim).
 4. Gölgenin hangi yöne düştüğünü biliyorsam **yönünü** derece olarak yazıyorum (0 kuzey, 90 doğu). Bilmiyorsam kutuyu kaldırıyorum.
@@ -27,6 +27,7 @@ Ben "Örnek koy" ile hemen deneyebiliyorum. **Örnek ölçü uydurma**: İstanbu
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 **Güneşin konumu.** Güneşin gökyüzündeki yerini ABD'nin okyanus ve atmosfer kurumu NOAA'nın güneş hesaplayıcısındaki formüllerle hesapladım. Bu formüller Jean Meeus'un *Astronomical Algorithms* kitabına dayanıyor:
 
 - Tarihten **Jülyen gününü** buluyorum.

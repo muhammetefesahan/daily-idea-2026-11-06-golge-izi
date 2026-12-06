@@ -115,3 +115,13 @@ ok(() => near(enKisa.dk, haz.ogle, 10));
 ok(() => assert.ok(SEHIRLER.every(s => Math.abs(s.enlem) <= 90 && Math.abs(s.boylam) <= 180)));
 
 console.log(`${checks} kontrol geçti.`);
+
+// index.html tek dosya ve kaynaklarla güncel mi (çift tıklayınca çalışsın diye)
+{
+  const { uret } = await import('./yap.mjs');
+  const { readFileSync } = await import('node:fs');
+  const h = readFileSync(new URL('index.html', import.meta.url), 'utf8');
+  if (h !== await uret()) throw new Error('index.html eski: node yap.mjs çalıştır');
+  if (/<script[^>]+src=/.test(h) || /href="style\.css"/.test(h)) throw new Error('index.html ayrı dosya yüklüyor');
+  console.log('index.html tek dosya ve güncel.');
+}
